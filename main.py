@@ -1,7 +1,7 @@
 
 
 class Node:
-    """Клас для представлення вузла (node), який зберігає дані та посилання на наступний вузол."""
+  
 
     def __init__(self, data):
         self.data = data
@@ -9,7 +9,7 @@ class Node:
 
 
 class LinkedQueue:
-    """Черга на основі динамічно зв'язаних вузлів (Node-based Queue)."""
+
 
     def __init__(self):
         self.head = None  # Вказівник на початок черги
@@ -17,7 +17,7 @@ class LinkedQueue:
         self._count = 0  # Лічильник кількості елементів
 
     def enqueue(self, item):
-        """Додає новий елемент у кінець черги (Tail)."""
+   
         new_node = Node(item)
         if self.tail is None:
             self.head = new_node
@@ -28,7 +28,7 @@ class LinkedQueue:
         self._count += 1
 
     def dequeue(self):
-        """Видаляє та повертає елемент з початку черги (Head) за правилом FIFO."""
+      
         if self.head is None:
             print("Помилка: Черга порожня!")
             return None
@@ -43,11 +43,11 @@ class LinkedQueue:
         return removed_data
 
     def size(self):
-        """Повертає поточну кількість елементів у черзі."""
+       
         return self._count
 
     def display(self):
-        """Виводить усі елементи черги у порядку від Head до Tail."""
+       
         if self.head is None:
             print("Черга порожня.")
             return
@@ -60,12 +60,10 @@ class LinkedQueue:
         print("Черга (Head -> Tail): " + " -> ".join(elements))
 
 
-# ==========================================
-# 2. РЕАЛІЗАЦІЯ НА ОСНОВІ МАСИВУ
-# ==========================================
+
 
 class ArrayQueue:
-    """Черга на основі масиву фіксованого розміру (Array-based Queue)."""
+  
 
     def __init__(self, capacity=13):
         self.capacity = capacity
@@ -75,7 +73,7 @@ class ArrayQueue:
         self._count = 0
 
     def enqueue(self, item):
-        """Додає елемент у чергу."""
+       
         if self._count == self.capacity:
             print("Помилка: Переповнення черги!")
             return False
@@ -86,7 +84,7 @@ class ArrayQueue:
         return True
 
     def dequeue(self):
-        """Видаляє та повертає елемент з початку черги."""
+       
         if self._count == 0:
             print("Помилка: Черга порожня!")
             return None
@@ -98,11 +96,11 @@ class ArrayQueue:
         return removed_data
 
     def size(self):
-        """Повертає кількість елементів у черзі."""
+      
         return self._count
 
     def display(self):
-        """Виводить вміст черги."""
+    
         if self._count == 0:
             print("Черга порожня.")
             return
@@ -115,15 +113,13 @@ class ArrayQueue:
         print("Черга (Масив): [" + ", ".join(elements) + "]")
 
 
-# ==========================================
-# 3. ПЕРЕВІРКА РОБОТИ ПРОГРАМИ
-# ==========================================
+
 
 if __name__ == "__main__":
     print("--- 1. ТЕСТУВАННЯ ЧЕРГИ НА ВУЗЛАХ (ПОСИЛАННЯХ) ---")
     queue_linked = LinkedQueue()
 
-    # Додавання елементів (згідно з прикладом у методичці: 6, 4, 6, 2, 7)
+   
     queue_linked.enqueue(6)
     queue_linked.enqueue(4)
     queue_linked.enqueue(6)
@@ -133,7 +129,6 @@ if __name__ == "__main__":
     queue_linked.display()
     print("Кількість елементів у черзі:", queue_linked.size())
 
-    # Видалення двох перших елементів за правилом FIFO
     print("Видалено з черги:", queue_linked.dequeue())
     print("Видалено з черги:", queue_linked.dequeue())
 
