@@ -12,9 +12,9 @@ class LinkedQueue:
 
 
     def __init__(self):
-        self.head = None  # Вказівник на початок черги
-        self.tail = None  # Вказівник на кінець черги
-        self._count = 0  # Лічильник кількості елементів
+        self.head = None  
+        self.tail = None  
+        self._count = 0  
 
     def enqueue(self, item):
    
